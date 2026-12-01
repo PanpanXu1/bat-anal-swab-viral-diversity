@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use this repository, please cite the associated manuscript and this software release."
 title: "Bat Anal-Swab Viral Diversity, Host-Virus Sharing, Environmental Associations, and Host-Level Prioritization for Coronavirus Surveillance"
 type: software
-version: 1.0.0
+version: 1.0.1
 authors:
   - family-names: Xu
     given-names: Panpan
@@ -10,7 +10,7 @@ authors:
     given-names: Zhiqiang
     email: zqwu_lab@163.com
 license: MIT
-date-released: 2026-10-19
+date-released: 2026-12-01
 url: "https://github.com/PanpanXu1/bat-anal-swab-viral-diversity"
 abstract: "Reproducible code, analysis-ready data, and figure-linked phylogenetic alignments and trees for bat anal-swab viral diversity, host-virus sharing, environmental associations, and host-level prioritization for bat coronavirus surveillance."
 keywords:
