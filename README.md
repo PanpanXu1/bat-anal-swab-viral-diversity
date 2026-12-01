@@ -94,7 +94,6 @@ repository_root/
 |   |-- 02_gbif-host-diversity-comparison/
 |   `-- 03_seasonal-species-accumulation-extrapolation/
 |-- 02_viral_detection_and_spectrum/
-|   |-- 01_read-based-viral-family-detection-accumulation/
 |   |-- 02_province-host-viral-spectrum_in-this-study/
 |   |-- 03_host-genus-viral-spectrum_in-this-study/
 |   `-- 04_host-genus-viral-spectrum_previous-datasets/
@@ -149,7 +148,7 @@ repository_root/
 | Order | Repository block | Manuscript role |
 |---|---|---|
 | 01 | `01_sampling_and_host_representativeness/` | Sampling scale, in-house host coverage, Global Biodiversity Information Facility (GBIF) comparison and seasonal species accumulation/extrapolation checks. |
-| 02 | `02_viral_detection_and_spectrum/` | Viral-family detection accumulation, in-study viral-spectrum heatmaps and previous-dataset host-genus spectrum comparison. |
+| 02 | `02_viral_detection_and_spectrum/` | In-study viral-spectrum heatmaps and previous-dataset host-genus spectrum comparison. |
 | 03 | `03_virus_sharing_ecology/` | Geographic distance decay and distance-threshold sensitivity, terrain-associated sharing, host identity sharing and host-taxonomy sharing analyses. |
 | 04 | `04_viral_diversity_landscape_models/` | Adjusted Shannon diversity comparison and spatial autocorrelation checks. |
 | 05 | `05_environmental_association_and_gamm/` | Environmental correlation/Mantel summaries, functional-form assessment, parsimony selection, the final environmental generalized additive mixed model (GAMM), and a VIF < 5 sensitivity refit. |
@@ -189,7 +188,6 @@ The following wall-clock runtimes were measured with `/usr/bin/time -p` in the t
 | `01_sampling_and_host_representativeness/03_seasonal-species-accumulation-extrapolation` | `01_plot_seasonal_species_accumulation_extrapolation.R` | ~25 s |
 | `01_sampling_and_host_representativeness/03_seasonal-species-accumulation-extrapolation` | `02_calculate_terrain_inext_extrapolation_metrics.R` | ~22 s |
 | `01_sampling_and_host_representativeness/03_seasonal-species-accumulation-extrapolation` | `03_plot_terrain_species_accumulation_resampling.py` | ~4 s |
-| `02_viral_detection_and_spectrum/01_read-based-viral-family-detection-accumulation` | `plot_viral_family_detection_accumulation_curve.py` | ~2 s |
 | `02_viral_detection_and_spectrum/02_province-host-viral-spectrum_in-this-study` | `plot_viral_spectrum.py` | ~3 s |
 | `02_viral_detection_and_spectrum/03_host-genus-viral-spectrum_in-this-study` | `plot_viral_spectrum.py` | ~3 s |
 | `02_viral_detection_and_spectrum/04_host-genus-viral-spectrum_previous-datasets` | `plot_viral_spectrum.py` | ~4 s |
@@ -227,13 +225,11 @@ To use a workflow with user-supplied data, first make a separate working copy of
 
 Place the replacement files in the copied workflow's `input/` directory, install the listed workflow dependencies, and run the corresponding script or scripts in the documented order. Generated figures, tables and diagnostics will be written to that workflow's `output/` directory. Compare the generated filenames and formats with the Expected Outputs section of the workflow README. Workflows that consume an upstream-derived table include a local analysis-ready copy of that table; users replacing it should reproduce the same structure and preserve the provenance relationship described in the README.
 
-## Data and Coordinate Protection
+## Data Resources
 
 The repository includes the analysis-ready input tables required by the released scripts and the figure-linked phylogenetic alignments and trees in [block 08](08_phylogenetic_alignments_and_trees/). The archive contains 60 FASTA files and 60 tree files (91,642,323 bytes in total). Input provenance is described in the relevant workflow README files, especially when a downstream workflow uses a small upstream result table as its local input.
 
-To protect sensitive cave roost locations, geographic coordinates are rounded to two decimal places. Detailed cave locations and site-use information are not publicly released. Access to precise locality information requires a reasonable request to the corresponding author, Dr. Zhiqiang Wu ([zqwu_lab@163.com](mailto:zqwu_lab@163.com)).
-
-The distance-decay workflow uses a complete pairwise distance table calculated before coordinate rounding. Exact reproduction uses this supplied distance table; recalculating distances from publicly rounded coordinates can change zero-distance assignments and distance-threshold membership.
+The distance-decay workflow uses the supplied complete pairwise distance table for exact reproduction. See its workflow README for input provenance and analysis instructions.
 
 ## License and Citation
 
@@ -241,7 +237,7 @@ Code and scripts in this repository are released under the MIT License. See `LIC
 
 Repository documentation, README files, method notes, public analysis-ready input tables, and author-created phylogenetic trees and alignment compilations are released under the Creative Commons Attribution 4.0 International License (CC BY 4.0), unless otherwise noted. Reference sequences retain their original attribution and terms. See `DATA_LICENSE.md`.
 
-Precise cave roost coordinates, sensitive locality information, controlled-access raw data and third-party materials are not relicensed by this repository. External datasets and software packages remain subject to their own licenses, citation requirements and terms of use.
+Controlled-access raw data and third-party materials are not relicensed by this repository. External datasets and software packages remain subject to their own licenses, citation requirements and terms of use.
 
 If you use this repository, please cite the repository using `CITATION.cff` and cite the associated manuscript when the final citation becomes available.
 

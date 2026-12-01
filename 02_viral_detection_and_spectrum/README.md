@@ -2,16 +2,15 @@
 
 ## Purpose
 
-Reproduce the code-supported viral detection accumulation and viral spectrum visualizations.
+Reproduce the code-supported viral spectrum visualizations.
 
 ## Workflows
 
 | Order | Workflow | Purpose |
 |---|---|---|
-| 1 | `01_read-based-viral-family-detection-accumulation/` | Plots cumulative viral-family detection against assigned reads. |
-| 2 | `02_province-host-viral-spectrum_in-this-study/` | Plots province-host viral spectrum for samples in this study. |
-| 3 | `03_host-genus-viral-spectrum_in-this-study/` | Plots host-genus viral spectrum for samples in this study. |
-| 4 | `04_host-genus-viral-spectrum_previous-datasets/` | Plots host-genus viral spectrum for previous datasets using the same visualization logic. |
+| 1 | `02_province-host-viral-spectrum_in-this-study/` | Plots province-host viral spectrum for samples in this study. |
+| 2 | `03_host-genus-viral-spectrum_in-this-study/` | Plots host-genus viral spectrum for samples in this study. |
+| 3 | `04_host-genus-viral-spectrum_previous-datasets/` | Plots host-genus viral spectrum for previous datasets using the same visualization logic. |
 
 ## Relationship Between In-Study and Previous-Dataset Spectrum Analyses
 

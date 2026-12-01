@@ -15,7 +15,6 @@ PYTHON_WORKFLOWS = [
     "01_sampling_and_host_representativeness/01_pool-size-distribution/scripts/plot_pool_sample_count_distribution.py",
     "01_sampling_and_host_representativeness/02_gbif-host-diversity-comparison/scripts/compare_inhouse_host_diversity_with_gbif.py",
     "01_sampling_and_host_representativeness/03_seasonal-species-accumulation-extrapolation/scripts/03_plot_terrain_species_accumulation_resampling.py",
-    "02_viral_detection_and_spectrum/01_read-based-viral-family-detection-accumulation/scripts/plot_viral_family_detection_accumulation_curve.py",
     "02_viral_detection_and_spectrum/02_province-host-viral-spectrum_in-this-study/scripts/plot_viral_spectrum.py",
     "02_viral_detection_and_spectrum/03_host-genus-viral-spectrum_in-this-study/scripts/plot_viral_spectrum.py",
     "02_viral_detection_and_spectrum/04_host-genus-viral-spectrum_previous-datasets/scripts/plot_viral_spectrum.py",
