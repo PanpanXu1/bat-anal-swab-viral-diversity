@@ -5,12 +5,14 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
-from math import erfc, sqrt
+
 
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA_DIR = ROOT / "input"
 RESULTS_DIR = ROOT / "output" / "tables"
+PERMUTATIONS = 99999
+RANDOM_SEED = 42
 
 
 
@@ -28,24 +30,25 @@ def rank_average(values: np.ndarray) -> np.ndarray:
     return ranks
 
 
-def mann_whitney_greater(x: pd.Series, y: pd.Series) -> tuple[float, float]:
-    """Return U and a one-sided asymptotic P value with tie and continuity corrections."""
-    x_values = x.to_numpy(dtype=float)
-    y_values = y.to_numpy(dtype=float)
-    n1, n2 = len(x_values), len(y_values)
-    combined = np.concatenate([x_values, y_values])
-    ranks = rank_average(combined)
-    rank_sum_x = ranks[:n1].sum()
-    u_statistic = rank_sum_x - n1 * (n1 + 1) / 2
-    mean_u = n1 * n2 / 2
-    n = n1 + n2
-    _, tie_counts = np.unique(combined, return_counts=True)
-    tie_term = np.sum(tie_counts ** 3 - tie_counts)
-    variance_u = n1 * n2 / 12 * (n + 1 - tie_term / (n * (n - 1)))
-    sd_u = sqrt(variance_u)
-    z = (u_statistic - mean_u - 0.5) / sd_u if sd_u else 0.0
-    p_value = 0.5 * erfc(z / sqrt(2))
-    return float(u_statistic), float(p_value)
+def mann_whitney_greater(pairs, flag):
+    """Use the same sequence of whole-species permutations for both taxonomic levels."""
+    hosts = sorted(set(pairs.Host1) | set(pairs.Host2))
+    left, right = np.triu_indices(len(hosts), 1)
+    assert list(zip(pairs.Host1, pairs.Host2)) == list(combinations(hosts, 2))
+    same = pairs[flag].to_numpy(dtype=bool)
+    ranks = rank_average(pairs["Log10_shared_clusters_plus1"].to_numpy())
+    n1 = int(same.sum())
+    observed = ranks[same].sum()
+    relation = np.zeros((len(hosts), len(hosts)), dtype=bool)
+    relation[left, right] = relation[right, left] = same
+    rng = np.random.default_rng(RANDOM_SEED)
+    extreme = 0
+    for _ in range(PERMUTATIONS):
+        order = rng.permutation(len(hosts))
+        mask = relation[order[left], order[right]]
+        extreme += int(ranks[mask].sum() >= observed)
+    return float(observed - n1 * (n1 + 1) / 2), (extreme + 1) / (PERMUTATIONS + 1)
+
 
 def load_inputs() -> tuple[pd.DataFrame, pd.DataFrame]:
     membership = pd.read_csv(DATA_DIR / "host_taxonomy_viral_cluster_membership.csv")
@@ -100,7 +103,7 @@ def test_level(pairs: pd.DataFrame, level: str) -> dict[str, object]:
     flag = f"Same_{level.lower()}"
     same = pairs.loc[pairs[flag], "Log10_shared_clusters_plus1"]
     different = pairs.loc[~pairs[flag], "Log10_shared_clusters_plus1"]
-    u_statistic, p_value = mann_whitney_greater(same, different)
+    u_statistic, p_value = mann_whitney_greater(pairs, flag)
     return {
         "Taxonomic_level": level,
         "Alternative_hypothesis": f"Same {level} > Different {level}",
@@ -108,6 +111,8 @@ def test_level(pairs: pd.DataFrame, level: str) -> dict[str, object]:
         "N_different_group_pairs": len(different),
         "U_statistic": u_statistic,
         "P_value": p_value,
+        "Permutations": PERMUTATIONS,
+        "Random_seed": RANDOM_SEED,
         "Same_group_mean_log10_plus1": same.mean(),
         "Different_group_mean_log10_plus1": different.mean(),
         "Same_group_median_log10_plus1": same.median(),

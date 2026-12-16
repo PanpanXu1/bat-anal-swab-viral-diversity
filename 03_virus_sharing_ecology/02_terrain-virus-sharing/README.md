@@ -42,4 +42,6 @@ Analyze whether viral-cluster sharing differs across terrain categories.
 
 The heatmap and the formal tests are separated because they serve different purposes: the heatmap gives a transparent terrain-annotated sample-pool matrix, whereas the test script evaluates whether pairwise sharing differs by terrain grouping. Both scripts use the same membership input, which keeps the descriptive and testing outputs traceable to one source table.
 
+`input/pool_sites.csv` maps the 230 pools to 102 sampling sites (Supplementary Data 1). Terrain labels are permuted among sites, keeping all pools from each site together. Pair categories are reconstructed for each permutation.
+
 Permutation tests are used because shared-cluster counts are discrete, pairwise and not guaranteed to satisfy parametric distribution assumptions. The terrain-pair test uses 999 permutations by default as a lightweight reproducibility setting. Increase `PERMUTATIONS` in the script for a higher-resolution empirical P value.

@@ -26,7 +26,7 @@ Test whether viral-cluster sharing is higher within the same host family or genu
 
 ## Output Relationship
 
-The pairwise table is the transparent intermediate table. The Mann-Whitney result table is calculated directly from the `Same_family`, `Same_genus` and `Log10_shared_clusters_plus1` fields in that pairwise table.
+One-sided P values use 99,999 permutations of the 40 species labels (seed 42). Each permutation preserves the joint family and genus assignments and the shared-species structure of the 780 pairs. The reported P values are unadjusted.
 
 ## Method Rationale
 

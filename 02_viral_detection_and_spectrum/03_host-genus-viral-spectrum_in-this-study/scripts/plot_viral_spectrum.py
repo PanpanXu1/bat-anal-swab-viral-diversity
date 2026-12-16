@@ -139,7 +139,9 @@ def plot_article_clustered_panel(
     meta = pd.read_csv(metadata_path).set_index("virus_family")
     matrix = matrix.loc[meta.index]
     standardized = row_zscore(matrix)
-    # Columns are kept in the supplied matrix order to avoid an additional clustering dependency.
+    from scipy.cluster.hierarchy import dendrogram, leaves_list, linkage
+    column_linkage = linkage(standardized.T, method="complete", metric="euclidean")
+    standardized = standardized.iloc[:, leaves_list(column_linkage)]
 
     fig = plt.figure(figsize=(10.8, 12.5))
     grid = fig.add_gridspec(
@@ -166,6 +168,14 @@ def plot_article_clustered_panel(
     ax_legend_title = fig.add_subplot(right[3, :])
     ax_legend = fig.add_subplot(right[4, :])
 
+    dendrogram(
+        column_linkage,
+        ax=ax_dendro,
+        no_labels=True,
+        color_threshold=0,
+        above_threshold_color="#707070",
+        link_color_func=lambda _: "#707070",
+    )
     ax_dendro.axis("off")
 
     row_types = meta.loc[matrix.index, "virus_type"]

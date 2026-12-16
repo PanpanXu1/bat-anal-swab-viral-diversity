@@ -1,4 +1,4 @@
-﻿original_order,virus_type,order_family_label,virus_family
+original_order,virus_type,order_family_label,virus_family
 33.0,RNA,Picornavirales: Iflaviridae,Iflaviridae
 27.0,RNA,Nidovirales: Coronaviridae,Coronaviridae
 32.0,RNA,Picornavirales: Dicistroviridae,Dicistroviridae
@@ -18,7 +18,7 @@
 31.0,RNA,Picornavirales: Caliciviridae,Caliciviridae
 28.0,RNA,Nodamuvirales: Nodaviridae,Nodaviridae
 22.0,RNA,Hepelivirales: Hepeviridae,Hepeviridae
-6.0,DNA,Herpesvirales: Herpesviridae,Herpesviridae
+6.0,DNA,Herpesvirales: Orthoherpesviridae,Orthoherpesviridae
 5.0,DNA,Geplafuvirales: Genomoviridae,Genomoviridae
 16.0,RNA,Durnavirales: Partitiviridae,Partitiviridae
 14.0,Reverse Transcribing Virus,Ortervirales: Retroviridae,Retroviridae

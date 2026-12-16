@@ -1,4 +1,4 @@
-"""Fit the ten-predictor VIF < 5 GAMM and export its term table."""
+"""Fit the VIF < 5 GAMM and export its term table."""
 
 from __future__ import annotations
 
@@ -60,8 +60,8 @@ def main() -> None:
     data = pd.read_csv(input_dir / MODEL_INPUT)
     predictors = pd.read_csv(input_dir / PREDICTOR_INPUT)["variable"].tolist()
     assessments = pd.read_csv(input_dir / FORM_INPUT)["variable"].tolist()
-    if len(predictors) != 10 or set(data.columns) & set(assessments) != set(predictors):
-        raise ValueError("The modelling input must contain exactly the ten VIF < 5 predictors")
+    if not predictors or len(set(predictors)) != len(predictors) or set(data.columns) & set(assessments) != set(predictors):
+        raise ValueError("The modelling input must contain exactly the listed VIF < 5 predictors")
     final_vif = calculate_vif(data, predictors)
     max_vif = float(final_vif["VIF"].max())
     if max_vif >= 5:
@@ -79,7 +79,7 @@ def main() -> None:
             break
         retained.remove(highest["variable"])
     if retained != predictors or not np.allclose(reference_data[predictors], data[predictors], rtol=0, atol=1e-12):
-        raise RuntimeError("Saved ten-predictor input does not match iterative VIF < 5 selection from the final 13")
+        raise RuntimeError("Saved input does not match iterative VIF < 5 selection from the primary model")
 
     with tempfile.TemporaryDirectory(prefix="vif5_gamm_") as temporary:
         case = Path(temporary) / "gamm"
@@ -100,8 +100,8 @@ def main() -> None:
         shutil.copy2(case / "output" / "tables" / "environmental_predictor_vif.csv", output_tables / "environmental_predictor_vif.csv")
 
     fitted = pd.read_csv(output_tables / "model_fit_summary.csv")
-    if len(fitted) != 26 or fitted.loc[fitted["role"] == "environmental predictor", "term"].tolist() != predictors:
-        raise RuntimeError("Fitted terms do not match the ten-predictor GAMM")
+    if len(fitted) != len(predictors) + 16 or fitted.loc[fitted["role"] == "environmental predictor", "term"].tolist() != predictors:
+        raise RuntimeError("Fitted terms do not match the GAMM")
     rows = []
     for item in fitted.to_dict(orient="records"):
         rows.append({
@@ -115,7 +115,7 @@ def main() -> None:
         writer = csv.DictWriter(handle, fieldnames=COLUMNS)
         writer.writeheader()
         writer.writerows(rows)
-    print(f"Ten predictors; maximum VIF {max_vif:.2f}; {observations.group(1)} pools; deviance explained {float(deviance.group(1)):.2f}%")
+    print(f"{len(predictors)} predictors; maximum VIF {max_vif:.2f}; {observations.group(1)} pools; deviance explained {float(deviance.group(1)):.2f}%")
 
 
 if __name__ == "__main__":

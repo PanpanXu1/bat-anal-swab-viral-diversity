@@ -46,11 +46,17 @@ def kruskal_h(values: np.ndarray, groups: np.ndarray) -> float:
     return float(h)
 
 
-def permutation_p(values: np.ndarray, groups: np.ndarray, observed: float, statistic_fn) -> float:
+def permutation_p(values, site_terrain, pair_sites, observed, statistic_fn) -> float:
+    """Shuffle whole sites, preserving the terrain of all pools at each site."""
+    left, right = pair_sites
+    n = len(np.unique(site_terrain))
     rng = np.random.default_rng(RANDOM_SEED)
     extreme = 0
     for _ in range(PERMUTATIONS):
-        statistic = statistic_fn(values, rng.permutation(groups))
+        shuffled = rng.permutation(site_terrain)
+        a, b = shuffled[left], shuffled[right]
+        labels = np.minimum(a, b) * n + np.maximum(a, b)
+        statistic = statistic_fn(values, labels)
         if statistic >= observed:
             extreme += 1
     return (extreme + 1) / (PERMUTATIONS + 1)
@@ -78,15 +84,24 @@ def main() -> None:
 
     values = pairs["SharedClusters"].to_numpy(dtype=float)
     groups = pairs["TerrainPair"].to_numpy()
+    sites = pd.read_csv(ROOT / "input" / "pool_sites.csv").set_index("SampleGroup")["SiteID"]
+    terrain = pd.Series(sample_terrain).sort_index()
+    sites = sites.loc[terrain.index]
+    if terrain.groupby(sites).nunique().max() != 1:
+        raise ValueError("All pools at a site must have the same terrain")
+    per_site = terrain.groupby(sites, sort=True).first()
+    site_terrain = pd.factorize(per_site, sort=True)[0]
+    site_index = sites.map(pd.Series(np.arange(len(per_site)), index=per_site.index))
+    pair_sites = tuple(pairs[c].map(site_index).to_numpy() for c in ("SampleGroup1", "SampleGroup2"))
     f_stat = one_way_f(values, groups)
-    f_p = permutation_p(values, groups, f_stat, one_way_f)
+    f_p = permutation_p(values, site_terrain, pair_sites, f_stat, one_way_f)
     h_stat = kruskal_h(values, groups)
-    h_p = permutation_p(values, groups, h_stat, kruskal_h)
+    h_p = permutation_p(values, site_terrain, pair_sites, h_stat, kruskal_h)
 
     pd.DataFrame([{
         "Method": "Permutation one-way ANOVA-style F test",
         "Grouping_variable": "TerrainPair",
-        "N_unique_nonself_site_pairs": len(pairs),
+        "N_unique_nonself_pool_pairs": len(pairs),
         "F_statistic": f_stat,
         "P_value": f_p,
         "Permutations": PERMUTATIONS,
@@ -95,14 +110,14 @@ def main() -> None:
     pd.DataFrame([{
         "Method": "Permutation Kruskal-Wallis rank test",
         "Grouping_variable": "TerrainPair",
-        "N_unique_nonself_site_pairs": len(pairs),
+        "N_unique_nonself_pool_pairs": len(pairs),
         "H_statistic": h_stat,
         "P_value": h_p,
         "Permutations": PERMUTATIONS,
         "Random_seed": RANDOM_SEED,
     }]).to_csv(TABLES_DIR / "terrain_kruskal_wallis_results.csv", index=False, float_format="%.10g")
 
-    print(f"Unique non-self site pairs: {len(pairs)}")
+    print(f"Unique non-self pool pairs: {len(pairs)}")
     print(f"Permutation F-test P = {f_p:.4g}")
     print(f"Permutation Kruskal-Wallis P = {h_p:.4g}")
 
