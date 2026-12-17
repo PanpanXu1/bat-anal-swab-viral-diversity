@@ -2,11 +2,11 @@
 
 ## Purpose
 
-Plot viral-family RPM across province-host combinations for samples in this study.
+Plot 72 province–host species combinations. Dot size and color represent log2(mean RPM + 1), with RPM averaged across pools within each combination.
 
 ## Input Files
 
-- `input/viral_spectrum_by_province_host_rpm.csv`: viral-family-by-province-host RPM matrix.
+- `input/viral_spectrum_by_province_host_rpm.csv`: viral-family-by-province-host mean RPM matrix.
 - `input/viral_spectrum_by_province_host_row_metadata.csv`: viral family order, type and display-order metadata.
 - `input/viral_spectrum_by_province_host_column_metadata.csv`: province and host-species metadata for each matrix column.
 

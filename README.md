@@ -1,6 +1,6 @@
 # Reproducible Analyses of Bat Anal-Swab Viral Diversity, Host-Virus Sharing, Environmental Associations, and Host-Level Coronavirus Surveillance Prioritization
 
-This repository provides reproducible code, analysis-ready data, and figure-linked phylogenetic alignments and trees for bat anal-swab viral diversity, host-virus sharing, environmental associations, and host-level prioritization for bat coronavirus surveillance. Numbered blocks 01–07 contain analysis workflows with their own `scripts/`, `input/` and `output/` directories. Block 08 archives the supplied phylogenetic alignment and tree files by manuscript figure.
+This repository provides reproducible code, analysis-ready data, and figure-linked phylogenetic alignments and trees for bat anal-swab viral diversity, host-virus sharing, environmental associations, and host-level prioritization for bat coronavirus surveillance. Numbered blocks 01–07 contain analysis workflows with their own `scripts/`, `input/` and locally generated `output/` directories. Block 08 archives the supplied phylogenetic alignment and tree files by manuscript figure.
 
 Scripts write generated figures, tables and diagnostics to workflow-level `output/` directories. When a small generated table is required by a downstream workflow, it is copied into that workflow's `input/` directory and its provenance is described in the workflow README.
 
@@ -29,7 +29,7 @@ install.packages(c("iNEXT", "mgcv", "emmeans", "ggplot2", "readr", "dplyr", "tid
 
 ## Tested Environment
 
-The scripts with Ubuntu runtime measurements in the table below were tested successfully in one fresh Conda environment on 22 August 2026.
+The Ubuntu benchmarks below describe the script versions and inputs tested on 22 August 2026. Current heatmap clustering also requires SciPy >= 1.10.
 
 | Component | Tested value |
 |---|---|
@@ -47,11 +47,11 @@ No GPU or other non-standard hardware is required. Scripts with Ubuntu runtime m
 
 The two distance-decay scripts were tested on Windows 11 on 16 October 2026 using Python 3.12.14, NumPy 2.5.4, pandas 3.0.1 and Matplotlib 3.11.2. Both scripts completed 9,999 sampling-group label permutations using the included input tables. Verification covered all five distance subsets and agreement of the observed correlations with the supplied results.
 
-The host-taxonomy sharing script was verified on Windows on 19 October 2026 using the included inputs (40 host species and 780 unique nonself pairs). The one-sided Mann–Whitney U tests use tie-adjusted variances and a continuity correction. The Family and Genus P values agree with Supplementary Table 6 to its reported precision and were independently checked against R's `wilcox.test`.
+Terrain comparisons use 999 sampling-site label permutations. Host-taxonomy comparisons use one-sided Mann–Whitney U statistics with 99,999 host-species label permutations across 40 species (780 unique pairs).
 
 ## Running the Workflows
 
-Core workflows include analysis-ready input data, executable scripts, workflow-specific instructions, and expected outputs. The VIF < 5 sensitivity workflow uses the saved inputs from workflow 06 to verify its predictor selection sequence.
+Core workflows include analysis-ready input data, executable scripts, workflow-specific instructions, and expected outputs. The VIF < 5 sensitivity workflow uses the saved inputs from workflow 06 to verify its predictor selection sequence. The primary model uses 12 environmental predictors and the sensitivity model uses 10, both with 225 pools. The supplied pool-size covariate is log10(pool size + 1).
 
 Follow each workflow-level README for its run command and input dependencies.
 
@@ -179,7 +179,7 @@ Most plotting scripts try to use Times New Roman when it is available. On Linux 
 
 ## Measured Runtime
 
-The following wall-clock runtimes were measured with `/usr/bin/time -p` in the tested environment above. Each script was run once against its included analysis-ready input data in a temporary copy of the repository. The table reports each measured `real` value rounded to the nearest second; runtime can vary with CPU load, storage performance and system configuration.
+Historical wall-clock runtimes were measured with `/usr/bin/time -p` in the tested environment above. Each script was run once against its included analysis-ready input data in a temporary copy of the repository. The table reports each measured `real` value rounded to the nearest second; runtime can vary with CPU load, storage performance and system configuration.
 
 | Workflow | Script | Approximate measured wall-clock runtime |
 |---|---|---:|
@@ -243,7 +243,7 @@ If you use this repository, please cite the repository using `CITATION.cff` and 
 
 ## Output Policy
 
-Workflow-level `output/` directories are created or refreshed when scripts are run. Expected output names, formats and roles are documented in each workflow README, so readers can verify generated products against the workflow contract even when pre-generated files are not included. Rerunning a workflow overwrites or refreshes the corresponding local products under that workflow's `output/` directory. Figure outputs are standardized to PDF; PNG, JPG, JPEG, TIFF and SVG files are not target outputs for the released workflows.
+Workflow-level `output/` directories are generated locally and excluded from version control. Each workflow README lists expected products. Run numbered steps in order within each workflow. Downstream workflows use the supplied tables in `input/`. When changing data, refresh those tables as described in the workflow instructions.
 
 ## Method-Reliability Notes
 

@@ -1,5 +1,6 @@
 # Generated outputs follow the policy of each workflow.
 # Workflow-specific .gitignore files may exclude generated results.
+**/output/
 **/outputs/*
 **/results/*
 

@@ -12,7 +12,7 @@ The ML fits here are used only to compare candidate functional forms by AIC and 
 - The copy under this module's `input/` directory is deliberately included so this workflow can be run locally without writing into or depending at run time on the upstream workflow directory.
 - `r_requirements.txt` records the required R and `mgcv` versions.
 
-The script requires the Shannon response, log10 pool size, season, year, terrain, host genus, longitude, latitude, the 13 original land-use dummy columns, and all 14 screened environmental variables. Numeric conversion, finite values, required columns, and binary land-use encoding are checked explicitly.
+The script requires the Shannon response, log10(pool size + 1), season, year, terrain, host genus, longitude, latitude, the 13 original land-use dummy columns, and all 14 screened environmental variables. Numeric conversion, finite values, required columns, and binary land-use encoding are checked explicitly.
 
 ## Script
 
@@ -24,7 +24,7 @@ Rscript 05_environmental_association_and_gamm/04_environmental-linear-nonlinear-
 
 `scripts/assess_environmental_model_forms.R` resolves paths relative to its own location, reconstructs the broad land-use factor, assesses every environmental variable, and writes the tables and diagnostic PDF below.
 
-All comparisons use one common complete-case dataset across the response, every screened environmental predictor, and every adjustment variable. Both members of each linear-versus-smooth comparison have the same adjustment structure: log10 pool size, season, year, broad land use, random-effect smooths for terrain and host genus, one two-dimensional longitude/latitude smooth, and the other 13 environmental predictors as linear terms. Only the focal predictor changes between a linear term and a candidate smooth. The random-effect smooths and spatial smooth are adjustment structures; they are not classifications of environmental-variable nonlinearity.
+All comparisons use one common complete-case dataset across the response, every screened environmental predictor, and every adjustment variable. Both members of each linear-versus-smooth comparison have the same adjustment structure: log10(pool size + 1), season, year, broad land use, random-effect smooths for terrain and host genus, one two-dimensional longitude/latitude smooth, and the other 13 environmental predictors as linear terms. Only the focal predictor changes between a linear term and a candidate smooth. The random-effect smooths and spatial smooth are adjustment structures; they are not classifications of environmental-variable nonlinearity.
 
 Models used for form screening are fitted with maximum likelihood (`method = "ML"`), which permits AIC comparison of candidate fixed-effect forms. The selected form is passed downstream; workflow 06 performs the final model fit with REML.
 

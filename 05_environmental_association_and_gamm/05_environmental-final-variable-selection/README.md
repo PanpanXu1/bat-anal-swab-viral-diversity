@@ -12,7 +12,7 @@ Define the parsimonious environmental predictor set after parsimony review.
 
 ## Scripts
 
-- `scripts/compute_preliminary_contribution.R` computes the preliminary contribution table from the screened data and form assessment. Run it before selection if regenerating the supplied table. The generated file is `output/tables/preliminary_environmental_contribution.csv`. Copy it to `input/` to use it for selection.
+- `scripts/compute_preliminary_contribution.R` uses R and mgcv to compute the preliminary contribution table from the screened data and form assessment. Run it before selection if regenerating the supplied table. The generated file is `output/tables/preliminary_environmental_contribution.csv`. Copy it to `input/` to use it for selection.
 
 - `scripts/define_parsimonious_environmental_predictors.py`: validates and propagates workflow 04's calculated model forms, then independently applies the predefined contribution-based parsimony rule. Validation requires exactly one assessment and one contribution row for each of the 14 screened predictors, accepted form labels, strict C1-C7 booleans, an empty `selected_k` for linear terms, and an integer `selected_k >= 4` for nonlinear terms. Each selected contribution value in `delta_deviance_explained`, `delta_AIC` and `full_model_term_p_value` must be numeric and finite (no `NaN`, `Inf` or `-Inf`), and p-values must lie between 0 and 1. It enforces the model-form contract in both directions: `selected_form == nonlinear` if and only if C1-C7 are all `TRUE`; a nonlinear row with any failed criterion and a linear row with all seven criteria passing are both rejected. Unrelated contribution rows are ignored.
 

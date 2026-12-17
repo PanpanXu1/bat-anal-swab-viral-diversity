@@ -25,3 +25,5 @@ This workflow is an independent comparison layer. It uses a plotting structure m
 ## Method Rationale
 
 The previous-datasets matrix is kept in a separate workflow to avoid combining independent data sources into the in-study sample matrix. Using the same host-genus grouping, log10 RPM transformation and row-standardized heatmap logic makes the comparison method consistent while preserving dataset provenance. This design supports a reproducible cross-dataset check without treating previous records as additional samples from this study.
+
+SciPy clusters host genera by complete linkage using Euclidean distances between row-standardized profiles.

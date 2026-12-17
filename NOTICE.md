@@ -1,9 +1,8 @@
 # Notice
 
 This repository contains analysis scripts, public analysis-ready input tables,
-figure-linked phylogenetic alignments and trees, workflow documentation and
-generated example outputs for manuscript-level
-method reproduction.
+figure-linked phylogenetic alignments and trees, and workflow documentation
+for manuscript-level method reproduction.
 
 ## License Boundaries
 
@@ -13,8 +12,7 @@ method reproduction.
   are licensed under CC BY 4.0 unless otherwise noted. Reference sequences retain
   their original attribution and terms. See
   `DATA_LICENSE.md`.
-- Generated outputs are provided to document script behavior and analysis
-  products. Reuse should follow the license of the underlying code and public
+- Outputs are generated locally. Reuse should follow the license of the underlying code and public
   analysis-ready input tables, with appropriate citation.
 
 ## Sensitive Data

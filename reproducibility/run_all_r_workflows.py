@@ -17,7 +17,9 @@ R_WORKFLOWS = [
     "01_sampling_and_host_representativeness/03_seasonal-species-accumulation-extrapolation/scripts/02_calculate_terrain_inext_extrapolation_metrics.R",
     "04_viral_diversity_landscape_models/01_adjusted-shannon-model/scripts/fit_adjusted_shannon_terrain_model.R",
     "05_environmental_association_and_gamm/04_environmental-linear-nonlinear-form-assessment/scripts/assess_environmental_model_forms.R",
+    "05_environmental_association_and_gamm/05_environmental-final-variable-selection/scripts/compute_preliminary_contribution.R",
     "05_environmental_association_and_gamm/06_environmental-driver-gamm-final-model/scripts/fit_parsimonious_gamm.R",
+    "05_environmental_association_and_gamm/06_environmental-driver-gamm-final-model/scripts/plot_figure_3ef.R",
 ]
 
 
